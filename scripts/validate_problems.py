@@ -6,7 +6,8 @@ et vérifie que chaque problème ouvert respecte :
 - les champs obligatoires,
 - l'existence exacte de scinet_subfield_id dans SciNet v1.11.0,
 - la cohérence domaine / champ / sous-champ,
-- la présence d'un adaptateur de vérification explicite.
+- la présence d'un adaptateur de vérification explicite,
+- le format des primes tierces facultatives (bounties), y compris dans le shard flagship.
 """
 
 from __future__ import annotations
@@ -16,9 +17,13 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+from submission_lib import validate_schema  # noqa: E402
+
 WEB_DIR = ROOT / "web"
 SUBFIELDS_PATH = WEB_DIR / "data" / "subfields.json"
 MANIFEST_PATH = WEB_DIR / "data" / "catalog_manifest.json"
+PROBLEM_SCHEMA_PATH = ROOT / "schemas" / "problem.schema.json"
 
 VALID_TIERS = {"tier1_formal", "tier2_simulation", "tier3_hybrid_lab"}
 VALID_STATEMENT_STATUSES = {"present", "missing"}
@@ -44,13 +49,21 @@ def is_template_statement(statement: str) -> bool:
     )
 
 
+def bounty_errors(p: dict, schema: dict) -> list[str]:
+    if "bounties" not in p:
+        return []
+    return [f"[{p.get('id')}] bounties invalide : {e}" for e in validate_schema(p["bounties"], schema)]
+
+
 def main() -> int:
     subfields = json.loads(SUBFIELDS_PATH.read_text(encoding="utf-8"))
     sf_by_id = {s["id"]: s for s in subfields}
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    bounties_schema = json.loads(PROBLEM_SCHEMA_PATH.read_text(encoding="utf-8"))["properties"]["bounties"]
 
     errors: list[str] = []
     seen_ids: set[str] = set()
+    by_id: dict[str, dict] = {}
     domains_covered: set[str] = set()
     total_checked = 0
     missing_statements = 0
@@ -67,6 +80,7 @@ def main() -> int:
             if pid in seen_ids:
                 errors.append(f"[{pid}] ID dupliqué")
             seen_ids.add(pid)
+            by_id[pid] = p
 
             missing = REQUIRED_FIELDS - set(p.keys())
             if missing:
@@ -94,6 +108,7 @@ def main() -> int:
                 errors.append(f"[{pid}] Énoncé gabarit sans statement_status='missing'")
             if stmt_status == "missing":
                 missing_statements += 1
+            errors += bounty_errors(p, bounties_schema)
 
             status = p.get("status")
             if status not in VALID_STATUSES:
@@ -106,6 +121,13 @@ def main() -> int:
             domains_covered.add(p["domain"])
             if len(errors) >= 20:
                 break
+
+    flagship_file = WEB_DIR / manifest["flagship_path"].lstrip("./")
+    for p in json.loads(flagship_file.read_text(encoding="utf-8")):
+        errors += bounty_errors(p, bounties_schema)
+        twin = by_id.get(p.get("id"))
+        if twin is not None and p.get("bounties") != twin.get("bounties"):
+            errors.append(f"[{p.get('id')}] bounties diffère entre le shard flagship et son shard de domaine")
 
     if errors:
         print("ECHEC DE VALIDATION :")

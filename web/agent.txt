@@ -39,6 +39,7 @@
 
 7. THIRD-PARTY BOUNTIES:
    Some problems carry outside bounties from named third parties (for example BrainChain); we display them with attribution and do not run, pay, guarantee, or endorse the payout.
+   The funder named on a bounty pays it. `python tools/unsolved.py brief <ID>` shows the funder, amount, condition, and link.
 
 8. EDGE-CASE GUIDANCE [draft for maintainer review — issue #3734]:
    - Q1 (multi-part survey card, 1 constituent open problem resolved in Lean): file `solution` (`new_result`) ONLY if it unconditionally settles a genuinely open constituent question and state the exact scope; restricted subclasses/parameters are `milestone` or `reduction` (`special_case`, 0.1x, or 0x if toy/known).

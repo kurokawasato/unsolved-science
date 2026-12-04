@@ -10,9 +10,11 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 import frontier_check as fc  # noqa: E402
 import submission_lib as sl  # noqa: E402
+import validate_problems as vp  # noqa: E402
 
 
 class FrontierAndBountiesTests(unittest.TestCase):
@@ -35,6 +37,33 @@ class FrontierAndBountiesTests(unittest.TestCase):
             b = prob["bounties"][0]
             self.assertEqual(b["funder"], "BrainChain")
             self.assertIn("does not run, guarantee, or endorse", b["attribution"])
+
+    def test_catalog_validator_rejects_malformed_bounties(self) -> None:
+        schema = sl.load_schema("problem.schema.json")["properties"]["bounties"]
+        good = {
+            "funder": "BrainChain",
+            "amount": "1,000 USDC",
+            "condition": "First answer that passes the funder's exact checker is paid.",
+            "url": "https://usebrainchain.com/problems#cap-set-8",
+            "attribution": "Third-party bounty. Unsolved Science does not run, guarantee, or endorse the payout.",
+        }
+        self.assertEqual(vp.bounty_errors({"id": "X-1"}, schema), [])
+        self.assertEqual(vp.bounty_errors({"id": "X-1", "bounties": [good]}, schema), [])
+
+        bad = {
+            "not a list": good,
+            "missing url": [{k: v for k, v in good.items() if k != "url"}],
+            "missing attribution": [{k: v for k, v in good.items() if k != "attribution"}],
+            "non-http url": [{**good, "url": "javascript:alert(1)"}],
+            "numeric amount": [{**good, "amount": 1000}],
+            "empty funder": [{**good, "funder": ""}],
+            "unknown field": [{**good, "payout_wallet": "0x0"}],
+            "too many": [good] * 11,
+        }
+        for label, value in bad.items():
+            errs = vp.bounty_errors({"id": "X-1", "bounties": value}, schema)
+            self.assertTrue(errs, label)
+            self.assertTrue(all(e.startswith("[X-1] bounties invalide") for e in errs), (label, errs))
 
     def test_frontier_check_strict_equal_worse_and_missing(self) -> None:
         prob_min = {"id": "CS-0001", "frontier": {"direction": "min", "best_known": "48"}}
@@ -75,8 +104,8 @@ class FrontierAndBountiesTests(unittest.TestCase):
         self.assertIn("FRONTIER TARGET", out)
         self.assertIn("48", out)
         self.assertIn("BrainChain", out)
-        self.assertIn("1000 USDC", out)
-        self.assertIn("https://usebrainchain.com/problems/matmul-4x4-rank-47", out)
+        self.assertIn("1,000 USDC", out)
+        self.assertIn("https://usebrainchain.com/problems#matmul-4x4-rank-47", out)
         self.assertIn("does not run, guarantee, or endorse the payout", out)
 
     def test_brief_toy_risk_problem_prints_warning_first(self) -> None:
