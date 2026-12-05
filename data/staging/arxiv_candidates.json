@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-05T04:48:12Z",
+  "window_hours": 48,
+  "categories": [
+    "cs.DS",
+    "cs.LO",
+    "math.CO",
+    "quant-ph",
+    "q-bio.QM",
+    "cond-mat.mtrl-sci"
+  ],
+  "model": "offline-heuristic",
+  "max_candidates": 10,
+  "stats": {
+    "fetched": 100,
+    "signal_matched": 46,
+    "extracted": 25,
+    "deduplicated": 0,
+    "staged": 10
+  },
+  "candidates": [
+    {
+      "paper_id": "2612.06291",
+      "title": "Generalized Sorting within an $O(\\log\\log n)$ Factor of Optimal",
+      "authors": [
+        "Majid Daliri",
+        "Lester Mackey"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "This brings the upper bound within a factor of $O(\\log\\log n)$ of the worst-case lower bound.",
+      "implicit_invariant": "The stated bound, algorithm, worst-case, upper bound guarantee holds across all admissible inputs, tie-breaking rules, and carry-in/boundary states without unstated regularity assumptions.",
+      "suggested_verifier_plugin": "cs_algorithms",
+      "testable_edge_case_hint": "Search small finite instances (n <= 8, non-uniform weights, non-synchronous release / carry-in jobs, or adversarial tie-breaking) with a Python/SMT counterexample script and formalize any violation in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.06291",
+      "primary_category": "cs.DS",
+      "published": "2026-12-03T18:56:13Z",
+      "signal_score": 1.0,
+      "matched_signals": [
+        "bound",
+        "algorithm",
+        "worst-case",
+        "upper bound",
+        "lower bound",
+        "optimal"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.2722
+    },
+    {
+      "paper_id": "2612.06108",
+      "title": "Efficient optimal Clifford synthesis with global interactions",
+      "authors": [
+        "Jonathan Nemirovsky",
+        "Lee Peleg",
+        "Amit Ben Kish",
+        "Yotam Shapira"
+      ],
+      "domain": "Physical Sciences",
+      "claim_or_lemma": "Building on the known worst-case-optimal upper bound of four multiqubit gates, we give complete recognition and synthesis methods for targets realizable with at most one, two, or three such gates.",
+      "implicit_invariant": "The claimed quantum bound, algorithm, worst-case, upper bound bound holds across non-commuting error channels, finite-size codes, and boundary stabilizer weights.",
+      "suggested_verifier_plugin": "physics_quantum",
+      "testable_edge_case_hint": "Test small qubit/code instances (n <= 16) under adversarial Pauli/correlated noise or degenerate Hamiltonians using exact statevector/GF(2) simulation.",
+      "arxiv_url": "https://arxiv.org/abs/2612.06108",
+      "primary_category": "quant-ph",
+      "published": "2026-12-03T17:24:41Z",
+      "signal_score": 0.8,
+      "matched_signals": [
+        "bound",
+        "algorithm",
+        "worst-case",
+        "upper bound",
+        "optimal"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.2188
+    },
+    {
+      "paper_id": "2612.06163",
+      "title": "Deterministic Combinatorial $k$-Dyck Edit Distance in $O(n)+\\widetilde{O}(k^3)$ Time",
+      "authors": [
+        "Filippo di Gravina"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "Under the combinatorial clique conjecture, the cubic parameter exponent is optimal among combinatorial algorithms.",
+      "implicit_invariant": "The stated conjecture, algorithm, exact, threshold guarantee holds across all admissible inputs, tie-breaking rules, and carry-in/boundary states without unstated regularity assumptions.",
+      "suggested_verifier_plugin": "cs_algorithms",
+      "testable_edge_case_hint": "Search small finite instances (n <= 8, non-uniform weights, non-synchronous release / carry-in jobs, or adversarial tie-breaking) with a Python/SMT counterexample script and formalize any violation in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.06163",
+      "primary_category": "cs.DS",
+      "published": "2026-12-03T17:49:44Z",
+      "signal_score": 0.74,
+      "matched_signals": [
+        "conjecture",
+        "algorithm",
+        "exact",
+        "threshold",
+        "optimal"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.3086
+    },
+    {
+      "paper_id": "2612.06240",
+      "title": "Algorithms and Lower Bounds for Online Demand Strip Packing",
+      "authors": [
+        "Paul Hesse",
+        "Klaus Jansen",
+        "Rob van Stee",
+        "Corinna Wambsganz"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "We analyze alternating First Fit with geometric demand classes and obtain an absolute competitive ratio of \\(11/3\\), which is tight for this algorithm.",
+      "implicit_invariant": "The stated bound, algorithm, tight, lower bound guarantee holds across all admissible inputs, tie-breaking rules, and carry-in/boundary states without unstated regularity assumptions.",
+      "suggested_verifier_plugin": "cs_algorithms",
+      "testable_edge_case_hint": "Search small finite instances (n <= 8, non-uniform weights, non-synchronous release / carry-in jobs, or adversarial tie-breaking) with a Python/SMT counterexample script and formalize any violation in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.06240",
+      "primary_category": "cs.DS",
+      "published": "2026-12-03T18:37:52Z",
+      "signal_score": 0.74,
+      "matched_signals": [
+        "bound",
+        "algorithm",
+        "tight",
+        "lower bound",
+        "exact"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.1978
+    },
+    {
+      "paper_id": "2612.05927",
+      "title": "Subexponential-Time Algorithms for $k$-Set Cover and Hamiltonicity via Containers",
+      "authors": [
+        "Tomohiro Koana",
+        "Soh Kumabe",
+        "Jesper Nederlof"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "Both algorithms rely on a new sparsification lemma that builds on the container method from extremal combinatorics to reduce the input to sparse instances.",
+      "implicit_invariant": "The stated lemma, conjecture, algorithm guarantee holds across all admissible inputs, tie-breaking rules, and carry-in/boundary states without unstated regularity assumptions.",
+      "suggested_verifier_plugin": "cs_algorithms",
+      "testable_edge_case_hint": "Search small finite instances (n <= 8, non-uniform weights, non-synchronous release / carry-in jobs, or adversarial tie-breaking) with a Python/SMT counterexample script and formalize any violation in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.05927",
+      "primary_category": "cs.DS",
+      "published": "2026-12-03T15:36:46Z",
+      "signal_score": 0.72,
+      "matched_signals": [
+        "lemma",
+        "conjecture",
+        "algorithm"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.2268
+    },
+    {
+      "paper_id": "2612.06198",
+      "title": "Impossibility of PKE from Quantum Random Oracles via a Strong Aaronson-Ambainis Simulation Theorem",
+      "authors": [
+        "Alper Cakan",
+        "Dakshita Khurana",
+        "Kabir Tomer"
+      ],
+      "domain": "Physical Sciences",
+      "claim_or_lemma": "The AA conjecture, recently proved by Turturean (2026), implies that the acceptance probability of a $q$-query quantum algorithm can be estimated to within additive error $\\varepsilon$ on all but a $δ$ fraction of inputs, by a simulator that classically queries $\\mathsf{poly}(q,1/\\varepsilon,1/δ)$ bits of the input.",
+      "implicit_invariant": "The claimed quantum bound, conjecture, algorithm, approximation bound holds across non-commuting error channels, finite-size codes, and boundary stabilizer weights.",
+      "suggested_verifier_plugin": "physics_quantum",
+      "testable_edge_case_hint": "Test small qubit/code instances (n <= 16) under adversarial Pauli/correlated noise or degenerate Hamiltonians using exact statevector/GF(2) simulation.",
+      "arxiv_url": "https://arxiv.org/abs/2612.06198",
+      "primary_category": "quant-ph",
+      "published": "2026-12-03T18:16:50Z",
+      "signal_score": 0.7,
+      "matched_signals": [
+        "bound",
+        "conjecture",
+        "algorithm",
+        "approximation"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.277
+    },
+    {
+      "paper_id": "2612.06123",
+      "title": "Uniform Subexponential $\\mathsf{TC}^0$-Frege Refutations of CNFs",
+      "authors": [
+        "Yuya Uezato",
+        "Sho Sonoda"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "We formalize the algorithm and prove these bounds in Lean 4 with Mathlib.",
+      "implicit_invariant": "The claimed bound, algorithm, upper bound, threshold theorem holds universally over all boundary parameters without hidden non-degeneracy, parity, or small-n exceptions.",
+      "suggested_verifier_plugin": "math_lean",
+      "testable_edge_case_hint": "Exhaustively test small boundary instances (n = 2..12, degenerate/disconnected graphs, extreme ratios) to hunt for edge-case counterexamples or missing hypotheses, then check in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.06123",
+      "primary_category": "cs.LO",
+      "published": "2026-12-03T17:30:51Z",
+      "signal_score": 0.66,
+      "matched_signals": [
+        "bound",
+        "algorithm",
+        "upper bound",
+        "threshold"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.1849
+    },
+    {
+      "paper_id": "2612.05838",
+      "title": "Sharp Leaf Bounds and Intrinsic Distances for Merge Trees",
+      "authors": [
+        "Santiago Pineda Montoya",
+        "Edisson Gallego González",
+        "Jaiberth Porras Barrera",
+        "Johan Heriberto Rúa Muñoz"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "These results settle Conjectures 24 and 25 of Beers and Grindstaff, for the interleaving and for the bottleneck length.",
+      "implicit_invariant": "The claimed bound, conjecture, threshold theorem holds universally over all boundary parameters without hidden non-degeneracy, parity, or small-n exceptions.",
+      "suggested_verifier_plugin": "math_lean",
+      "testable_edge_case_hint": "Exhaustively test small boundary instances (n = 2..12, degenerate/disconnected graphs, extreme ratios) to hunt for edge-case counterexamples or missing hypotheses, then check in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.05838",
+      "primary_category": "math.CO",
+      "published": "2026-12-03T14:48:23Z",
+      "signal_score": 0.62,
+      "matched_signals": [
+        "bound",
+        "conjecture",
+        "threshold"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.2
+    },
+    {
+      "paper_id": "2612.06204",
+      "title": "Shallow quantum circuits beat prime modular circuits",
+      "authors": [
+        "Michael de Oliveira",
+        "Min-Hsiu Hsieh"
+      ],
+      "domain": "Physical Sciences",
+      "claim_or_lemma": "With parallel repetition, we obtain a subexponentially small upper bound on the average success of polynomial-size randomized $\\mathsf{AC}^0[p]$ circuits under independent uniform turn symbols.",
+      "implicit_invariant": "The claimed quantum bound, upper bound, lower bound, exact bound holds across non-commuting error channels, finite-size codes, and boundary stabilizer weights.",
+      "suggested_verifier_plugin": "physics_quantum",
+      "testable_edge_case_hint": "Test small qubit/code instances (n <= 16) under adversarial Pauli/correlated noise or degenerate Hamiltonians using exact statevector/GF(2) simulation.",
+      "arxiv_url": "https://arxiv.org/abs/2612.06204",
+      "primary_category": "quant-ph",
+      "published": "2026-12-03T18:18:10Z",
+      "signal_score": 0.62,
+      "matched_signals": [
+        "bound",
+        "upper bound",
+        "lower bound",
+        "exact",
+        "approximation"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.1768
+    },
+    {
+      "paper_id": "2612.05929",
+      "title": "Enumerating the First $k$ Primes in Deterministic $O(k)$ Time",
+      "authors": [
+        "Xiangle Chen"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "We give a deterministic word-RAM algorithm that lists the primes up to $n$ in increasing order in $O(n/\\log n)$ worst-case time.",
+      "implicit_invariant": "The stated algorithm, worst-case, exact guarantee holds across all admissible inputs, tie-breaking rules, and carry-in/boundary states without unstated regularity assumptions.",
+      "suggested_verifier_plugin": "cs_algorithms",
+      "testable_edge_case_hint": "Search small finite instances (n <= 8, non-uniform weights, non-synchronous release / carry-in jobs, or adversarial tie-breaking) with a Python/SMT counterexample script and formalize any violation in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.05929",
+      "primary_category": "cs.DS",
+      "published": "2026-12-03T15:38:08Z",
+      "signal_score": 0.56,
+      "matched_signals": [
+        "algorithm",
+        "worst-case",
+        "exact"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.2946
+    }
+  ]
+}
